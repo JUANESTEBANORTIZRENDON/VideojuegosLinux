@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: videojuegos-app-service
+spec:
+  selector:
+    app: videojuegos-app
+  type: ClusterIP
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000

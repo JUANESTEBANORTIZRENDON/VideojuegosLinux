@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Videojuegos App{% endblock %}
+
+{% block content %}
+<div class="game-card">
+    <h2><i class="fas fa-envelope icon-gaming"></i> Enviar Notificación</h2>
+    <p class="mb-4">Envía notificaciones por correo electrónico con nuestra plataforma gaming.</p>
+    
+    <!-- Alerts -->
+    {% if success %}
+    <div class="alert alert-gaming alert-success" role="alert">
+        <i class="fas fa-check-circle"></i> ¡Correo enviado exitosamente!
+    </div>
+    {% endif %}
+    
+    {% if error %}
+    <div class="alert alert-gaming alert-danger" role="alert">
+        <i class="fas fa-exclamation-triangle"></i> Error al enviar: {{ error }}
+    </div>
+    {% endif %}
+    
+    <form method="post" action="/send-email" id="emailForm">
+        <div class="mb-4">
+            <label for="email_to" class="form-label">
+                <i class="fas fa-envelope"></i> Correo Destino
+            </label>
+            <input 
+                type="email" 
+                class="form-control" 
+                id="email_to" 
+                name="email_to" 
+                required
+                placeholder="correo@ejemplo.com">
+            <small class="text-muted">Ingresa el correo al que quieres enviar el mensaje</small>
+        </div>
+        
+        <div class="mb-4">
+            <label for="subject" class="form-label">
+                <i class="fas fa-tag"></i> Asunto
+            </label>
+            <input 
+                type="text" 
+                class="form-control" 
+                id="subject" 
+                name="subject" 
+                value="🎮 Notificación de Videojuegos" 
+                required
+                placeholder="Ingresa el asunto del correo">
+        </div>
+        
+        <div class="mb-4">
+            <label for="message" class="form-label">
+                <i class="fas fa-comment-dots"></i> Mensaje
+            </label>
+            <textarea 
+                class="form-control" 
+                id="message" 
+                name="message" 
+                rows="6" 
+                required
+                placeholder="Escribe tu mensaje aquí...">¡Hola desde la plataforma de videojuegos! 🎮
+
+Este es un mensaje de prueba del sistema de notificaciones.
+
+Características:
+- Envío de correos automatizado
+- Integración con Flask
+- Despliegue con Docker y Kubernetes
+- CI/CD con Jenkins
+
+¡Disfruta del gaming!</textarea>
+        </div>
+        
+        <div class="text-center">
+            <button type="submit" class="btn btn-gaming" id="submitBtn">
+                <i class="fas fa-paper-plane"></i> Enviar Correo
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="game-card">
+    <h2><i class="fas fa-info-circle icon-gaming"></i> Estado del Sistema</h2>
+    <div class="row mt-4">
+        <div class="col-md-4 text-center mb-3">
+            <i class="fas fa-check-circle" style="font-size: 3rem; color: #00ff88;"></i>
+            <h4 class="mt-2">API Activa</h4>
+            <p class="text-muted">Sistema operativo</p>
+        </div>
+        <div class="col-md-4 text-center mb-3">
+            <i class="fas fa-envelope-open" style="font-size: 3rem; color: var(--gaming-purple);"></i>
+            <h4 class="mt-2">SMTP Configurado</h4>
+            <p class="text-muted">Gmail SMTP</p>
+        </div>
+        <div class="col-md-4 text-center mb-3">
+            <i class="fab fa-docker" style="font-size: 3rem; color: var(--gaming-red);"></i>
+            <h4 class="mt-2">Docker Ready</h4>
+            <p class="text-muted">Contenedor activo</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('emailForm').addEventListener('submit', function() {
+        const btn = document.getElementById('submitBtn');
+        btn.innerHTML = '<span class="loading"></span> Enviando...';
+        btn.disabled = true;
+    });
+</script>
+{% endblock %}

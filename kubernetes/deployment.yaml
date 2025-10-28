@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: videojuegos-app
+  labels:
+    app: videojuegos-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: videojuegos-app
+  template:
+    metadata:
+      labels:
+        app: videojuegos-app
+    spec:
+      containers:
+        - name: videojuegos-app
+          image: videojuegos_app:latest # Replace with your registry/image when deploying
+          ports:
+            - containerPort: 5000
+          env:
+            - name: PORT
+              value: "5000"
